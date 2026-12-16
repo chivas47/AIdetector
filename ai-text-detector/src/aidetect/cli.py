@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from .core import analyze_text
+from .baseline import analyze_baseline
 
 
 def _print_human_report(result) -> None:
@@ -28,10 +29,26 @@ def _print_human_report(result) -> None:
             print(f"- {step}")
 
 
+def _print_baseline_report(result) -> None:
+    print(f"Conclusion: {result.conclusion}")
+    print(f"Score: {result.score}/100 (model: {result.model})")
+    print(f"Verdict: {result.verdict}")
+    print(f"Words analyzed: {result.word_count}")
+    print("\nCaveats:")
+    for caveat in result.caveats:
+        print(f"- {caveat}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evidence-based AI-like text risk analyzer.")
     parser.add_argument("path", nargs="?", help="Text file to analyze. Reads stdin when omitted.")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON.")
+    parser.add_argument(
+        "--model",
+        choices=("heuristic", "baseline"),
+        default="heuristic",
+        help="heuristic: explainable rule signals (default). baseline: trained classifier (HC3 + HAP-E), far more accurate on recent chat-model output.",
+    )
     args = parser.parse_args(argv)
 
     if args.path:
@@ -39,6 +56,14 @@ def main(argv: list[str] | None = None) -> int:
             text = f.read()
     else:
         text = sys.stdin.read()
+
+    if args.model == "baseline":
+        result = analyze_baseline(text)
+        if args.json:
+            print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+        else:
+            _print_baseline_report(result)
+        return 0
 
     result = analyze_text(text)
     if args.json:

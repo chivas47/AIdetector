@@ -230,6 +230,12 @@ Return JSON:
 ai-detect examples/sample_ai_like.txt --json
 ```
 
+Use the trained HC3 baseline instead of the heuristic rules (more accurate on QA-style English text, see [Trained Baseline](#trained-baseline)):
+
+```bash
+ai-detect examples/sample_ai_like.txt --model baseline
+```
+
 Read text from standard input:
 
 ```bash
@@ -283,6 +289,30 @@ Reproduce the evaluation:
 
 ```bash
 make eval-hc3
+```
+
+### Trained Baseline
+
+`--model baseline` uses a TF-IDF + logistic regression classifier trained on HC3 (ChatGPT-3.5) and HAP-E (GPT-4o, GPT-4o-mini, Llama 3 Instruct). Inference is pure Python (weights ship as plain JSON in `src/aidetect/models/`); scikit-learn is only needed to retrain.
+
+Held-out HAP-E documents, newer models. "Caught" = AI texts scored ≥ 50. GPT-4o and Llama-3-70B-Instruct were not in the training data for this test.
+
+| Generator | Baseline caught | Heuristic caught | HC3-only model caught |
+|---|---:|---:|---:|
+| GPT-4o (unseen) | 98.8% | 0.4% | 9.6% |
+| Llama-3-70B-Instruct (unseen) | 98.0% | 6.3% | 23.0% |
+| Llama-3 base models (unseen) | 4–6% | ~1% | 4–5% |
+| Human text wrongly flagged | 0.8% | 0.0% | 2.8% |
+
+**Unseen model family (Claude), persuasive essays:** the baseline catches 61% of Claude arguments overall (96% of Claude 3 Haiku, but only 49% of Claude 3 Opus) and **wrongly flags 26% of human-written essays**. Do not use it to judge argumentative essays without other evidence. Details: [docs/CLAUDE_EVALUATION.md](docs/CLAUDE_EVALUATION.md).
+
+Untested: Gemini, Mistral, Qwen, non-English text, and edited or mixed text. Base (non-chat) models are effectively undetectable by this approach. Full protocol, HC3 results and caveats: [docs/BASELINE.md](docs/BASELINE.md).
+
+Retrain and regenerate the report:
+
+```bash
+pip install scikit-learn pandas pyarrow
+make train-baseline
 ```
 
 ## Project Structure

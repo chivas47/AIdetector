@@ -5,6 +5,7 @@ import json
 import sys
 from .core import analyze_text
 from .baseline import analyze_baseline
+from .indicators import analyze_indicators
 
 
 def _print_human_report(result) -> None:
@@ -39,15 +40,44 @@ def _print_baseline_report(result) -> None:
         print(f"- {caveat}")
 
 
+def _print_indicator_report(result) -> None:
+    print(f"Conclusion: {result.conclusion}")
+    print(f"Score: {result.score}/100 (model: {result.model})")
+    print(f"Verdict: {result.verdict}")
+    print(f"Words analyzed: {result.word_count}")
+    if result.categories:
+        print("\nCategory breakdown (learned weights):")
+        for cat, info in result.categories.items():
+            if info["scored"]:
+                print(f"- {cat:12s} {info['contribution']:+.2f}  {info['direction']}")
+    for title, sign in (("Pushing toward AI", 1), ("Pushing toward human (given everything else in the text)", -1)):
+        rows = [i for i in result.top_indicators if i["contribution"] * sign > 0]
+        if rows:
+            print(f"\n{title}:")
+            for ind in rows:
+                ev = f" e.g. {', '.join(map(str, ind['evidence'][:3]))}" if ind["evidence"] else ""
+                print(f"- [{ind['id']}] {ind['name']}: {ind['value']:g} {ind['unit']}{ev}")
+    if result.observed_unscored:
+        print("\nFormatting / paragraph indicators (shown for review, not scored):")
+        for ind in result.observed_unscored:
+            ev = f" e.g. {', '.join(map(str, ind['evidence'][:3]))}" if ind["evidence"] else ""
+            print(f"- [{ind['id']}] {ind['name']}: {ind['value']:g} {ind['unit']}{ev}")
+    print("\nCaveats:")
+    for caveat in result.caveats:
+        print(f"- {caveat}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Evidence-based AI-like text risk analyzer.")
     parser.add_argument("path", nargs="?", help="Text file to analyze. Reads stdin when omitted.")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON.")
     parser.add_argument(
         "--model",
-        choices=("heuristic", "baseline"),
+        choices=("heuristic", "baseline", "indicators"),
         default="heuristic",
-        help="heuristic: explainable rule signals (default). baseline: trained classifier (HC3 + HAP-E), far more accurate on recent chat-model output.",
+        help="heuristic: explainable rule signals (default). baseline: trained classifier (HC3 + HAP-E), the most accurate option. "
+             "indicators: human-visible writing indicators with learned weights and evidence; best for explaining, "
+             "weaker as a detector.",
     )
     args = parser.parse_args(argv)
 
@@ -56,6 +86,14 @@ def main(argv: list[str] | None = None) -> int:
             text = f.read()
     else:
         text = sys.stdin.read()
+
+    if args.model == "indicators":
+        result = analyze_indicators(text)
+        if args.json:
+            print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2))
+        else:
+            _print_indicator_report(result)
+        return 0
 
     if args.model == "baseline":
         result = analyze_baseline(text)

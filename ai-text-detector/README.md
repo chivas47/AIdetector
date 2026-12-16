@@ -315,6 +315,18 @@ pip install scikit-learn pandas pyarrow
 make train-baseline
 ```
 
+### Indicator Model (explanations)
+
+`--model indicators` measures human-visible AI-writing indicators (em dashes, semicolons, Oxford commas, sentence-length uniformity, repeated openings, rhetorical questions, three-part lists, "not only… but also", stock phrases such as "plays a crucial role", AI-associated vocabulary such as *delve*/*crucial*/*foster*, and more; 50+ indicators in `src/aidetect/features.py`). Each result lists the indicators that fired, with the matched text.
+
+```bash
+ai-detect essay.txt --model indicators
+```
+
+Category weights are **learned from data**, not set by hand. Formatting (bold, headings, bullets) and paragraph indicators are detected and shown but not scored, because no training corpus contains markdown or usable paragraph breaks.
+
+It is **weaker than the baseline as a detector**: it flags ~10% of human text in HAP-E and ~48% of human persuasive essays, and several popular "AI tells" point the other way in this data (humans used more semicolons, parentheses and dashes than the models tested). Use it to see why a text reads as AI-like, not to decide. Full results and every learned weight: [docs/INDICATORS.md](docs/INDICATORS.md).
+
 ## Project Structure
 
 ```text

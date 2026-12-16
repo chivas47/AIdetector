@@ -1,0 +1,267 @@
+{
+ "name": "indicators_v1",
+ "version": 1,
+ "trained_on": "HC3 + HAP-E (human chunk 2, GPT-4o, GPT-4o-mini, Llama-3-8B/70B-Instruct)",
+ "intercept": 1.628142,
+ "features": {
+  "E-conc": {
+   "name": "Concluding expressions",
+   "category": "expressions",
+   "mean": 0.218663,
+   "std": 0.517582,
+   "coef": 0.218613
+  },
+  "E-expl": {
+   "name": "Explanatory expressions",
+   "category": "expressions",
+   "mean": 0.027909,
+   "std": 0.205473,
+   "coef": -0.04303
+  },
+  "E-intr": {
+   "name": "Introductory expressions",
+   "category": "expressions",
+   "mean": 0.08343,
+   "std": 0.340389,
+   "coef": 0.461258
+  },
+  "E-stoc": {
+   "name": "Stock expressions",
+   "category": "expressions",
+   "mean": 0.245003,
+   "std": 0.55093,
+   "coef": 0.604949
+  },
+  "E-tran": {
+   "name": "Transition expressions",
+   "category": "expressions",
+   "mean": 0.29351,
+   "std": 0.649685,
+   "coef": -0.507956
+  },
+  "F001": {
+   "name": "Em dash frequency",
+   "category": "punctuation",
+   "mean": 0.291096,
+   "std": 0.715058,
+   "coef": -0.53146
+  },
+  "F002": {
+   "name": "Semicolon frequency",
+   "category": "punctuation",
+   "mean": 0.396625,
+   "std": 0.755742,
+   "coef": -0.372077
+  },
+  "F006": {
+   "name": "Repeated openings",
+   "category": "sentence",
+   "mean": 0.482872,
+   "std": 0.246793,
+   "coef": 0.700484
+  },
+  "F007": {
+   "name": "Three-part lists",
+   "category": "structures",
+   "mean": 1.03963,
+   "std": 0.942713,
+   "coef": 0.117934
+  },
+  "F009": {
+   "name": "Vocabulary repetition",
+   "category": "vocabulary",
+   "mean": 0.192868,
+   "std": 0.060049,
+   "coef": 0.104929
+  },
+  "F012": {
+   "name": "Parenthetical frequency",
+   "category": "punctuation",
+   "mean": 0.608712,
+   "std": 1.106406,
+   "coef": -0.859028
+  },
+  "F015": {
+   "name": "Contrast constructions",
+   "category": "sentence",
+   "mean": 0.838908,
+   "std": 0.892959,
+   "coef": -0.037978
+  },
+  "F017": {
+   "name": "Lexical sophistication",
+   "category": "vocabulary",
+   "mean": 0.111278,
+   "std": 0.069586,
+   "coef": -0.628249
+  },
+  "F018": {
+   "name": "Sentence-initial discourse markers",
+   "category": "expressions",
+   "mean": 0.023201,
+   "std": 0.062114,
+   "coef": 0.393569
+  },
+  "F019": {
+   "name": "Syntactic repetition",
+   "category": "sentence",
+   "mean": 0.339449,
+   "std": 0.155238,
+   "coef": 1.591662
+  },
+  "R-formul": {
+   "name": "Formulaic conclusion",
+   "category": "structures",
+   "mean": 0.03817,
+   "std": 0.207135,
+   "coef": 0.398222
+  },
+  "R-not_on": {
+   "name": "Not only but also",
+   "category": "structures",
+   "mean": 0.112127,
+   "std": 0.369415,
+   "coef": 0.100909
+  },
+  "R-reinfo": {
+   "name": "Reinforcement",
+   "category": "structures",
+   "mean": 0.002884,
+   "std": 0.059456,
+   "coef": -0.076652
+  },
+  "R-summar": {
+   "name": "Summary",
+   "category": "structures",
+   "mean": 0.020444,
+   "std": 0.180221,
+   "coef": 0.076058
+  },
+  "X001": {
+   "name": "En dash frequency",
+   "category": "punctuation",
+   "mean": 0.010078,
+   "std": 0.168933,
+   "coef": -0.30115
+  },
+  "X002": {
+   "name": "Colons introducing lists",
+   "category": "punctuation",
+   "mean": 0.14409,
+   "std": 0.465247,
+   "coef": 0.221174
+  },
+  "X003": {
+   "name": "Oxford comma consistency",
+   "category": "punctuation",
+   "mean": 0.55186,
+   "std": 0.33655,
+   "coef": 0.564551
+  },
+  "X004": {
+   "name": "Ellipsis frequency",
+   "category": "punctuation",
+   "mean": 0.266602,
+   "std": 0.684136,
+   "coef": 0.029424
+  },
+  "X005": {
+   "name": "Short quoted phrases",
+   "category": "punctuation",
+   "mean": 0.54375,
+   "std": 0.899616,
+   "coef": 0.117525
+  },
+  "X009": {
+   "name": "Sentence length uniformity",
+   "category": "sentence",
+   "mean": 0.442558,
+   "std": 0.210761,
+   "coef": -1.196282
+  },
+  "X010": {
+   "name": "Short sentences",
+   "category": "sentence",
+   "mean": 0.131818,
+   "std": 0.174507,
+   "coef": 0.253625
+  },
+  "X011": {
+   "name": "Medium sentences",
+   "category": "sentence",
+   "mean": 0.50089,
+   "std": 0.210361,
+   "coef": 0.415915
+  },
+  "X012": {
+   "name": "Introductory phrases",
+   "category": "sentence",
+   "mean": 0.068602,
+   "std": 0.083091,
+   "coef": 0.172511
+  },
+  "X013": {
+   "name": "Rhetorical questions",
+   "category": "sentence",
+   "mean": 0.843549,
+   "std": 1.117232,
+   "coef": 0.841905
+  },
+  "X014": {
+   "name": "Single-idea sentences",
+   "category": "sentence",
+   "mean": 0.132233,
+   "std": 0.139647,
+   "coef": -0.75647
+  },
+  "X015": {
+   "name": "Expression combinations",
+   "category": "expressions",
+   "mean": 0.025707,
+   "std": 0.185553,
+   "coef": 0.060594
+  },
+  "X016": {
+   "name": "Reused expressions",
+   "category": "expressions",
+   "mean": 0.04659,
+   "std": 0.182273,
+   "coef": -0.217929
+  },
+  "X017": {
+   "name": "AI-associated vocabulary",
+   "category": "vocabulary",
+   "mean": 0.737856,
+   "std": 1.00462,
+   "coef": 0.966942
+  },
+  "X018": {
+   "name": "Generic descriptive adjectives",
+   "category": "vocabulary",
+   "mean": 1.230111,
+   "std": 1.157285,
+   "coef": 0.358005
+  },
+  "X019": {
+   "name": "Repeated adjectives",
+   "category": "vocabulary",
+   "mean": 1.216453,
+   "std": 1.244236,
+   "coef": -0.097232
+  },
+  "X020": {
+   "name": "Abstract nouns",
+   "category": "vocabulary",
+   "mean": 3.302358,
+   "std": 0.997413,
+   "coef": 0.442999
+  },
+  "X021": {
+   "name": "Informal / personal markers",
+   "category": "vocabulary",
+   "mean": 2.360962,
+   "std": 1.802311,
+   "coef": 0.076163
+  }
+ }
+}

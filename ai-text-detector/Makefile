@@ -1,4 +1,4 @@
-.PHONY: test demo benchmark eval-hc3 train-baseline
+.PHONY: test demo benchmark eval-hc3 train-baseline train-indicators
 
 test:
 	PYTHONPATH=src python -m pytest -q
@@ -14,3 +14,6 @@ eval-hc3:
 
 train-baseline:
 	python scripts/train_baseline.py --markdown docs/BASELINE.md
+
+train-indicators:
+	python scripts/train_indicators.py --markdown docs/INDICATORS.md

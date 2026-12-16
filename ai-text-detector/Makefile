@@ -13,4 +13,4 @@ eval-hc3:
 	PYTHONPATH=src python scripts/evaluate_hc3.py --markdown docs/HC3_EVALUATION.md
 
 train-baseline:
-	python scripts/train_baseline.py --markdown docs/BASELINE_HC3.md
+	python scripts/train_baseline.py --markdown docs/BASELINE.md

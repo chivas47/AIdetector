@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
         "--model",
         choices=("heuristic", "baseline"),
         default="heuristic",
-        help="heuristic: explainable rule signals (default). baseline: trained HC3 classifier, more accurate on QA-style text.",
+        help="heuristic: explainable rule signals (default). baseline: trained classifier (HC3 + HAP-E), far more accurate on recent chat-model output.",
     )
     args = parser.parse_args(argv)
 

@@ -1,6 +1,6 @@
-"""Trained HC3 baseline: TF-IDF (word 1-2 grams) + logistic regression.
+"""Trained baseline (HC3 + HAP-E): TF-IDF (word 1-2 grams) + logistic regression.
 
-Inference is pure standard library. Weights live in ``models/hc3_baseline.json``
+Inference is pure standard library. Weights live in ``models/baseline.json``
 and are produced by ``scripts/train_baseline.py`` (which needs scikit-learn).
 The JSON format is plain data, so loading it never executes code.
 """
@@ -13,7 +13,7 @@ import math
 from pathlib import Path
 import re
 
-MODEL_PATH = Path(__file__).with_name("models") / "hc3_baseline.json"
+MODEL_PATH = Path(__file__).with_name("models") / "baseline.json"
 _TOKEN = re.compile(r"(?u)\b\w\w+\b")  # scikit-learn's default token_pattern
 MIN_WORDS = 30
 
@@ -45,7 +45,7 @@ def load_model(path: str | None = None) -> dict:
 
 
 def predict_proba(text: str, model: dict | None = None) -> float:
-    """Probability that ``text`` is AI-generated, per the HC3 baseline."""
+    """Probability that ``text`` is AI-generated, per the baseline."""
     model = model or load_model()
     vocab = model["vocab"]  # term -> [idf, coef]
     weights = {}
@@ -75,7 +75,8 @@ class BaselineResult:
 
 
 _CAVEATS = [
-    "Trained only on HC3 (2023 ChatGPT-3.5 answers to English QA questions); accuracy on other models, languages and genres is unknown and likely lower.",
+    "Trained on English text from ChatGPT-3.5, GPT-4o(-mini) and Llama 3 Instruct; other model families (Claude, Gemini, Mistral...) and other languages are untested and likely detected less reliably.",
+    "Base (non-chat) models and text written to imitate a human style can evade it; a low score is not evidence of human authorship.",
     "Do not use this as proof of authorship or misconduct; require human review for any decision about a person.",
     "Edited, paraphrased or mixed human/AI text is outside what this model was trained to recognise.",
 ]
@@ -84,7 +85,7 @@ _CAVEATS = [
 def analyze_baseline(text: str) -> BaselineResult:
     model = load_model()
     words = len(normalize(text).split())
-    name = model.get("name", "hc3_baseline")
+    name = model.get("name", "baseline")
     if words < MIN_WORDS:
         return BaselineResult(0, "insufficient_text", 0.0, words, name,
                               f"Only {words} words; the baseline needs at least {MIN_WORDS} for a usable estimate.",

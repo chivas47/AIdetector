@@ -293,21 +293,23 @@ make eval-hc3
 
 ### Trained Baseline
 
-`--model baseline` uses a TF-IDF + logistic regression classifier trained on four HC3 subsets. Inference is pure Python (weights ship as plain JSON in `src/aidetect/models/`); scikit-learn is only needed to retrain. Both detectors were scored on identical held-out texts:
+`--model baseline` uses a TF-IDF + logistic regression classifier trained on HC3 (ChatGPT-3.5) and HAP-E (GPT-4o, GPT-4o-mini, Llama 3 Instruct). Inference is pure Python (weights ship as plain JSON in `src/aidetect/models/`); scikit-learn is only needed to retrain.
 
-| Test split | Baseline acc | Heuristic acc | Baseline AUC | Heuristic AUC |
-|---|---:|---:|---:|---:|
-| Same domains, unseen questions | 0.978 | 0.501 | 0.997 | 0.848 |
-| Unseen domain: finance | 0.892 | 0.502 | 0.967 | 0.866 |
-| Unseen domain: open_qa | 0.770 | 0.500 | 0.888 | 0.838 |
-| Unseen domain: wiki_csai | 0.770 | 0.501 | 0.941 | 0.818 |
+Held-out HAP-E documents, newer models. "Caught" = AI texts scored ≥ 50. GPT-4o and Llama-3-70B-Instruct were not in the training data for this test.
 
-The AI side of HC3 is entirely 2023 ChatGPT-3.5, so expect lower accuracy on newer models, other languages and other genres. Full protocol and caveats: [docs/BASELINE_HC3.md](docs/BASELINE_HC3.md).
+| Generator | Baseline caught | Heuristic caught | HC3-only model caught |
+|---|---:|---:|---:|
+| GPT-4o (unseen) | 98.8% | 0.4% | 9.6% |
+| Llama-3-70B-Instruct (unseen) | 98.0% | 6.3% | 23.0% |
+| Llama-3 base models (unseen) | 4–6% | ~1% | 4–5% |
+| Human text wrongly flagged | 0.8% | 0.0% | 2.8% |
+
+Untested: other model families (Claude, Gemini, Mistral, Qwen), non-English text, and edited or mixed text. Base (non-chat) models are effectively undetectable by this approach. Full protocol, HC3 results and caveats: [docs/BASELINE.md](docs/BASELINE.md).
 
 Retrain and regenerate the report:
 
 ```bash
-pip install scikit-learn
+pip install scikit-learn pandas pyarrow
 make train-baseline
 ```
 

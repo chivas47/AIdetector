@@ -31,7 +31,7 @@ def test_cli_baseline_json(tmp_path, capsys):
     sample.write_text((EXAMPLES / "sample_ai_like.txt").read_text(encoding="utf-8"), encoding="utf-8")
     assert main([str(sample), "--model", "baseline", "--json"]) == 0
     data = json.loads(capsys.readouterr().out)
-    assert data["model"] == "hc3_baseline"
+    assert data["model"] == "baseline_v2"
     assert 0 <= data["score"] <= 100
 
 

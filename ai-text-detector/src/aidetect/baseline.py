@@ -75,7 +75,8 @@ class BaselineResult:
 
 
 _CAVEATS = [
-    "Trained on English text from ChatGPT-3.5, GPT-4o(-mini) and Llama 3 Instruct; other model families (Claude, Gemini, Mistral...) and other languages are untested and likely detected less reliably.",
+    "Trained on English text from ChatGPT-3.5, GPT-4o(-mini) and Llama 3 Instruct; on unseen families it is much weaker (it caught 49% of Claude 3 Opus essays in testing).",
+    "Formal argumentative writing is often misread as AI: in testing, 26% of human persuasive essays were flagged.",
     "Base (non-chat) models and text written to imitate a human style can evade it; a low score is not evidence of human authorship.",
     "Do not use this as proof of authorship or misconduct; require human review for any decision about a person.",
     "Edited, paraphrased or mixed human/AI text is outside what this model was trained to recognise.",

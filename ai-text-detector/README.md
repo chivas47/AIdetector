@@ -304,7 +304,9 @@ Held-out HAP-E documents, newer models. "Caught" = AI texts scored ≥ 50. GPT-4
 | Llama-3 base models (unseen) | 4–6% | ~1% | 4–5% |
 | Human text wrongly flagged | 0.8% | 0.0% | 2.8% |
 
-Untested: other model families (Claude, Gemini, Mistral, Qwen), non-English text, and edited or mixed text. Base (non-chat) models are effectively undetectable by this approach. Full protocol, HC3 results and caveats: [docs/BASELINE.md](docs/BASELINE.md).
+**Unseen model family (Claude), persuasive essays:** the baseline catches 61% of Claude arguments overall (96% of Claude 3 Haiku, but only 49% of Claude 3 Opus) and **wrongly flags 26% of human-written essays**. Do not use it to judge argumentative essays without other evidence. Details: [docs/CLAUDE_EVALUATION.md](docs/CLAUDE_EVALUATION.md).
+
+Untested: Gemini, Mistral, Qwen, non-English text, and edited or mixed text. Base (non-chat) models are effectively undetectable by this approach. Full protocol, HC3 results and caveats: [docs/BASELINE.md](docs/BASELINE.md).
 
 Retrain and regenerate the report:
 

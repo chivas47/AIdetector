@@ -230,6 +230,12 @@ Return JSON:
 ai-detect examples/sample_ai_like.txt --json
 ```
 
+Use the trained HC3 baseline instead of the heuristic rules (more accurate on QA-style English text, see [Trained Baseline](#trained-baseline)):
+
+```bash
+ai-detect examples/sample_ai_like.txt --model baseline
+```
+
 Read text from standard input:
 
 ```bash
@@ -283,6 +289,26 @@ Reproduce the evaluation:
 
 ```bash
 make eval-hc3
+```
+
+### Trained Baseline
+
+`--model baseline` uses a TF-IDF + logistic regression classifier trained on four HC3 subsets. Inference is pure Python (weights ship as plain JSON in `src/aidetect/models/`); scikit-learn is only needed to retrain. Both detectors were scored on identical held-out texts:
+
+| Test split | Baseline acc | Heuristic acc | Baseline AUC | Heuristic AUC |
+|---|---:|---:|---:|---:|
+| Same domains, unseen questions | 0.978 | 0.501 | 0.997 | 0.848 |
+| Unseen domain: finance | 0.892 | 0.502 | 0.967 | 0.866 |
+| Unseen domain: open_qa | 0.770 | 0.500 | 0.888 | 0.838 |
+| Unseen domain: wiki_csai | 0.770 | 0.501 | 0.941 | 0.818 |
+
+The AI side of HC3 is entirely 2023 ChatGPT-3.5, so expect lower accuracy on newer models, other languages and other genres. Full protocol and caveats: [docs/BASELINE_HC3.md](docs/BASELINE_HC3.md).
+
+Retrain and regenerate the report:
+
+```bash
+pip install scikit-learn
+make train-baseline
 ```
 
 ## Project Structure
